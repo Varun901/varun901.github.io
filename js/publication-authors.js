@@ -39,7 +39,7 @@
     //   { authors: ['Varun Jain', 'Co-author Name'], firstAuthor: true },
   };
 
-  var CACHE_KEY = 'vj-pub-authors-v1';
+  var CACHE_KEY = 'vj-pub-authors-v2';
   var CACHE_HOURS = 24;
   // ---------------------------------------------------------------------------
 
@@ -99,8 +99,11 @@
     return list.map(function (c) {
       var path = c['contributor-orcid'] && c['contributor-orcid'].path;
       var seq = c['contributor-attributes'] && c['contributor-attributes']['contributor-sequence'];
+      var raw = (c['credit-name'] && c['credit-name'].value) || '';
+      // "Jain, V." -> "V. Jain" so every entry reads the same way
+      var m = raw.match(/^\s*([^,]+),\s*(.+)$/);
       return {
-        name: (c['credit-name'] && c['credit-name'].value) || '',
+        name: m ? m[2].trim() + ' ' + m[1].trim() : raw,
         me: path === ORCID_ID,
         first: seq === 'first'
       };
@@ -148,7 +151,10 @@
         var doi = doiId ? cleanDoi(doiId['external-id-value']) : null;
         var title = w.title && w.title.title ? w.title.title.value : '';
         var authors = orcidAuthors(w);
-        var p = (authors.length || !doi) ? Promise.resolve(authors) : crossrefAuthors(doi);
+        // Prefer the journal's own author list (via DOI); fall back to ORCID.
+        var p = doi
+          ? crossrefAuthors(doi).then(function (cr) { return cr.length ? cr : authors; })
+          : Promise.resolve(authors);
         return p.then(function (a) { return { title: title, doi: doi, authors: a }; });
       }));
     }).then(function (records) {
