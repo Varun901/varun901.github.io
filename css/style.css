@@ -9690,3 +9690,36 @@ textarea.form-control {
     display: flex;
     width: 100%;
     justify-content: center; } }
+
+/* Add to the end of css/style.css (or link as its own stylesheet). */
+
+.publication-authors {
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: #666;
+}
+
+.publication-author-me {
+  color: #222;
+  font-weight: 600;
+}
+
+.publication-authors-toggle {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  font-style: italic;
+  color: #888;
+  cursor: pointer;
+  text-decoration: underline dotted;
+}
+.publication-authors-toggle:hover { color: #222; }
+
+/* Matches the shape of your existing .publication-tag pills;
+   only the colour is new. Change it to suit. */
+.publication-tag--first-author {
+  background: #fff4d6;
+  color: #8a5a00;
+  border-color: #f0c766;
+}
