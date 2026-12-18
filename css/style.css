@@ -9691,18 +9691,17 @@ textarea.form-control {
     width: 100%;
     justify-content: center; } }
 
-/* Add to the end of css/style.css (or link as its own stylesheet). */
-
+/* ============================================================
+   Publications — Author list & First Author tag
+   ============================================================ */
 .publication-authors {
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   line-height: 1.45;
-  color: #666;
-}
+  color: #6a7695; }
 
 .publication-author-me {
-  color: #222;
-  font-weight: 600;
-}
+  color: #263b5e;
+  font-weight: 700; }
 
 .publication-authors-toggle {
   background: none;
@@ -9710,16 +9709,14 @@ textarea.form-control {
   padding: 0;
   font: inherit;
   font-style: italic;
-  color: #888;
+  color: #6a7695;
   cursor: pointer;
-  text-decoration: underline dotted;
-}
-.publication-authors-toggle:hover { color: #222; }
+  text-decoration: underline dotted; }
 
-/* Matches the shape of your existing .publication-tag pills;
-   only the colour is new. Change it to suit. */
+.publication-authors-toggle:hover {
+  color: #17b978; }
+
 .publication-tag--first-author {
-  background: #fff4d6;
-  color: #8a5a00;
-  border-color: #f0c766;
-}
+  color: #fff;
+  background-color: #263b5e;
+  border-color: #263b5e; }
